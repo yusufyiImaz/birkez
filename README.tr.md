@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yusufiyilmaz/birkez/actions/workflows/tests.yml"><img src="https://github.com/yusufiyilmaz/birkez/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/yusufyiImaz/birkez/actions/workflows/tests.yml"><img src="https://github.com/yusufyiImaz/birkez/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/runtime%20deps-0-brightgreen" alt="sıfır bağımlılık">
 </p>
@@ -48,7 +48,7 @@ Link stdout'a, diğer her şey stderr'e yazılır; çıktıyı `pbcopy` komutuna
 
 ### Cloudflare (ücretsiz, tek tık)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yusufiyilmaz/birkez)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/yusufyiImaz/birkez)
 
 Ya da klonladıktan sonra:
 

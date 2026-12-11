@@ -10,13 +10,13 @@
     "cli/",
     "public/crypto.js"
   ],
-  "homepage": "https://github.com/yusufiyilmaz/birkez#readme",
-  "author": "Yusuf Yılmaz (https://github.com/yusufiyilmaz)",
+  "homepage": "https://github.com/yusufyiImaz/birkez#readme",
+  "author": "Yusuf Yılmaz (https://github.com/yusufyiImaz)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yusufiyilmaz/birkez.git"
+    "url": "git+https://github.com/yusufyiImaz/birkez.git"
   },
-  "bugs": "https://github.com/yusufiyilmaz/birkez/issues",
+  "bugs": "https://github.com/yusufyiImaz/birkez/issues",
   "keywords": ["one-time-secret", "end-to-end-encryption", "web-crypto", "aes-gcm", "cloudflare-workers", "d1", "security", "cli", "secrets", "self-hosted", "privacy"],
   "scripts": {
     "test": "node --test",

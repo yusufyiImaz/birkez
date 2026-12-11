@@ -1,0 +1,36 @@
+{
+  "name": "birkez",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Self-destructing, end-to-end encrypted one-time notes. Web app + CLI: cat .env | npx birkez",
+  "bin": {
+    "birkez": "cli/birkez.js"
+  },
+  "files": [
+    "cli/",
+    "public/crypto.js"
+  ],
+  "homepage": "https://github.com/yusufiyilmaz/birkez#readme",
+  "author": "Yusuf Yılmaz (https://github.com/yusufiyilmaz)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yusufiyilmaz/birkez.git"
+  },
+  "bugs": "https://github.com/yusufiyilmaz/birkez/issues",
+  "keywords": ["one-time-secret", "end-to-end-encryption", "web-crypto", "aes-gcm", "cloudflare-workers", "d1", "security", "cli", "secrets", "self-hosted", "privacy"],
+  "scripts": {
+    "test": "node --test",
+    "test:e2e": "node --test e2e/browser.e2e.js",
+    "screenshots": "node e2e/screenshots.js",
+    "db:local": "wrangler d1 migrations apply birkez --local",
+    "dev": "wrangler dev --port 8791",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply birkez --remote"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "^4.152.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Kabuk betikleri Windows'ta da LF kalsın (CRLF ile Docker içinde çalışmaz)
+*.sh text eol=lf
+# CLI'ın ilk satırı (#!/usr/bin/env node) CRLF ile Linux/macOS'ta çalışmaz
+cli/*.js text eol=lf

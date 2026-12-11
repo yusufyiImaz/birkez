@@ -1,0 +1,67 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: unit + server (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  e2e:
+    name: browser (Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:e2e
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+
+  docker:
+    name: docker image + CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: docker build -t birkez .
+      - run: docker run -d --name birkez -p 8787:8787 birkez
+      - name: wait until healthy
+        run: |
+          for i in $(seq 1 60); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' birkez)" = healthy ] && exit 0
+            sleep 2
+          done
+          docker logs birkez; exit 1
+      - name: create and read a note with the CLI
+        env:
+          BIRKEZ_SERVER: http://localhost:8787
+        run: |
+          link=$(echo "hello from CI" | node cli/birkez.js)
+          [ "$(node cli/birkez.js read "$link")" = "hello from CI" ]
+          ! node cli/birkez.js read "$link"
+      - name: cleanup job runs
+        run: curl -fsS "http://localhost:8787/__scheduled?cron=0+*+*+*+*"
+      - if: failure()
+        run: docker logs birkez

@@ -1,0 +1,25 @@
+# birkez + otomatik HTTPS (Caddy, Let's Encrypt).
+#   1. birkez.example.com yerine kendi alan adını yaz (DNS kaydı bu sunucuyu göstermeli)
+#   2. docker compose up -d
+services:
+  birkez:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - birkez-data:/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from birkez.example.com --to birkez:8787
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - birkez
+
+volumes:
+  birkez-data:
+  caddy-data:

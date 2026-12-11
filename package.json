@@ -2,7 +2,7 @@
   "name": "birkez",
   "version": "0.1.0",
   "type": "module",
-  "description": "Self-destructing, end-to-end encrypted one-time notes. Web app + CLI: cat .env | npx birkez",
+  "description": "Self-destructing, end-to-end encrypted one-time notes. Web app + CLI: cat .env | birkez",
   "bin": {
     "birkez": "cli/birkez.js"
   },

@@ -28,19 +28,21 @@ Notu yaz, linki al, gönder. Alıcı "Notu göster"e basınca not açılır ve s
 ### Terminalden
 
 <p align="center">
-  <img src="docs/demo-cli.gif" width="820" alt="cat .env | npx birkez bir kerelik link üretiyor; ikinci okuma başarısız">
+  <img src="docs/demo-cli.gif" width="820" alt="cat .env | birkez bir kerelik link üretiyor; ikinci okuma başarısız">
 </p>
 
 ```bash
 export BIRKEZ_SERVER=https://senin-birkez.example     # kendi sunucun (aşağıda: Yayınlama)
 
-npx birkez "wifi şifresi: kedi123"                   # not argüman olarak
-cat .env | npx birkez --ttl 1h                       # ya da stdin ile, 1 saatte silinir
-npx birkez -p "kasa kodu"                            # ek parola sor
-npx birkez read https://senin-birkez.example/n/…#…   # notu terminalde aç
+npx github:yusufyiImaz/birkez "wifi şifresi: kedi123"       # not argüman olarak
+cat .env | npx github:yusufyiImaz/birkez --ttl 1h           # ya da stdin ile, 1 saatte silinir
+npx github:yusufyiImaz/birkez -p "kasa kodu"                # ek parola sor
+npx github:yusufyiImaz/birkez read https://senin-birkez.example/n/…#…    # notu terminalde aç
 ```
 
-Link stdout'a, diğer her şey stderr'e yazılır; `npx birkez gizli | pbcopy` sadece linki kopyalar. Terminalde oluşturulan link tarayıcıda, tarayıcıda oluşturulan link terminalde açılır. Betiklerde parola sorusu yerine `BIRKEZ_PASSWORD` kullanılabilir.
+> **birkez henüz npm'de değil.** Düz `npx birkez` komutunu kullanma: bu ad npm'de boşta olduğu için başkasının kodunu çalıştırabilir.
+
+Link stdout'a, diğer her şey stderr'e yazılır; çıktıyı `pbcopy` komutuna verirsen sadece link kopyalanır. Terminalde oluşturulan link tarayıcıda, tarayıcıda oluşturulan link terminalde açılır. Betiklerde parola sorusu yerine `BIRKEZ_PASSWORD` kullanılabilir.
 
 ## Kendi sunucunda yayınla
 
@@ -130,7 +132,7 @@ public/            tarayıcıya giden sayfalar
 src/
   worker.js        API: oluştur, kontrol et, oku ve sil; hız sınırı; temizlik görevi
   limits.js        sabitler
-cli/               npx birkez
+cli/               komut satırı aracı
 migrations/        D1 veritabanı şeması
 docker/            konteyner başlangıç betiği (Dockerfile ve docker-compose.yml kök klasörde)
 test/              birim + sunucu + CLI testleri    (npm test)
@@ -157,7 +159,7 @@ npm run test:e2e     # tarayıcı testleri (Chrome ya da Edge gerekir)
 - [x] Süre sınırı ve isteğe bağlı ek parola
 - [x] Uzunluk gizleme ve hız sınırı
 - [x] CI'da birim, sunucu ve tarayıcı testleri
-- [x] CLI (`npx birkez`)
+- [x] CLI
 - [x] Docker imajı ve tek tıkla Cloudflare yayını
 - [ ] Herkese açık sunucu
 - [ ] İngilizce arayüz

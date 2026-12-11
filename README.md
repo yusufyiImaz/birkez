@@ -14,11 +14,12 @@
 <p align="center"><b>English</b> | <a href="README.tr.md">Türkçe</a></p>
 
 <p align="center">
-  <img src="docs/demo-cli.gif" width="820" alt="cat .env | npx birkez prints a one-time link; reading it once works, the second read fails">
+  <img src="docs/demo-cli.gif" width="820" alt="cat .env | birkez prints a one-time link; reading it once works, the second read fails">
 </p>
 
 ```bash
-cat .env | npx birkez        # → https://…/n/Xk3p9Qa2…#key   (send this, it works once)
+cat .env | npx github:yusufyiImaz/birkez
+# → https://…/n/Xk3p9Qa2…#key   (send this, it works once)
 ```
 
 Stop pasting passwords, API keys and IBANs into Slack, WhatsApp or e-mail where they stay forever. Send a link instead: it can be opened **once**, then the note is gone. *("birkez" means "once" in Turkish.)*
@@ -40,13 +41,15 @@ Stop pasting passwords, API keys and IBANs into Slack, WhatsApp or e-mail where 
 ```bash
 export BIRKEZ_SERVER=https://your-birkez.example     # your instance (see Deploy below)
 
-npx birkez "wifi password: hunter2"                 # note as an argument
-cat id_rsa | npx birkez --ttl 1h                     # or from stdin, expires in 1 hour
-npx birkez -p "the vault code"                       # ask for an extra password
-npx birkez read https://your-birkez.example/n/…#…    # open a note in the terminal
+npx github:yusufyiImaz/birkez "wifi password: hunter2"     # note as an argument
+cat id_rsa | npx github:yusufyiImaz/birkez --ttl 1h        # or from stdin, expires in 1 hour
+npx github:yusufyiImaz/birkez -p "the vault code"          # ask for an extra password
+npx github:yusufyiImaz/birkez read https://your-birkez.example/n/…#…    # open a note
 ```
 
-The link goes to stdout and everything else to stderr, so `npx birkez secret | pbcopy` copies just the link. Links made in the terminal open in the browser and vice versa. For scripts, set `BIRKEZ_PASSWORD` instead of using the prompt.
+> **birkez is not on npm yet.** Don't run plain `npx birkez`: that name is unclaimed, so it could run someone else's code.
+
+The link goes to stdout and everything else to stderr, so piping the output to `pbcopy` copies just the link. Links made in the terminal open in the browser and vice versa. For scripts, set `BIRKEZ_PASSWORD` instead of using the prompt.
 
 ### From the browser
 
@@ -146,7 +149,7 @@ public/            static pages served to the browser
 src/
   worker.js        API: create, check, read-and-delete; rate limiting; cleanup cron
   limits.js        constants
-cli/               npx birkez
+cli/               command line tool
 migrations/        D1 database schema
 docker/            container entrypoint (Dockerfile and docker-compose.yml are in the root)
 test/              unit + server + CLI tests  (npm test)
@@ -173,7 +176,7 @@ npm run test:e2e     # browser tests (needs Chrome or Edge)
 - [x] Expiry and optional extra password
 - [x] Length padding and rate limiting
 - [x] Unit, server and browser tests in CI
-- [x] CLI (`npx birkez`)
+- [x] CLI
 - [x] Docker image and one-click Cloudflare deploy
 - [ ] Public instance
 - [ ] English web interface

@@ -89,7 +89,7 @@ async function createNote(request, env) {
   if (typeof iv !== "string" || !IV_RE.test(iv)) return error("IV geçersiz.", 400);
   if (typeof token !== "string" || !TOKEN_RE.test(token)) return error("Okuma fişi geçersiz.", 400);
   if (salt !== null && (typeof salt !== "string" || !SALT_RE.test(salt))) return error("Tuz geçersiz.", 400);
-  if (!(String(ttl) in TTL_OPTIONS)) return error("Süre 1 saat, 1 gün ya da 7 gün olmalı.", 400);
+  if (!Object.hasOwn(TTL_OPTIONS, String(ttl))) return error("Süre 1 saat, 1 gün ya da 7 gün olmalı.", 400);
 
   const id = newId();
   const created = nowSeconds();

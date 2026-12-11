@@ -139,6 +139,8 @@ test("geçersiz istekler reddedilir", async () => {
   assert.equal((await post("/api/notes", { ...ok, token: undefined })).status, 400);
   assert.equal((await post("/api/notes", { ...ok, salt: "kisa" })).status, 400);
   assert.equal((await post("/api/notes", { ...ok, ttl: 999 })).status, 400);
+  // "toString" her nesnede vardır; `in` ile bakılırsa geçerli süre sanılır
+  assert.equal((await post("/api/notes", { ...ok, ttl: "toString" })).status, 400);
   assert.equal((await post("/api/notes", { ...ok, iv: "kisa" })).status, 400);
   assert.equal((await post("/api/notes", { ...ok, ciphertext: "<script>" })).status, 400);
   assert.equal((await post("/api/notes", { ...ok, ciphertext: "A".repeat(60_001) })).status, 400);

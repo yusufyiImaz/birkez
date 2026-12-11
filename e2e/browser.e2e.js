@@ -15,6 +15,11 @@ test("not yaz -> link al -> alıcı açar -> not görünür -> ikinci açılış
   const link = await s.createNote(secret);
   assert.match(link, new RegExp(`^${s.base}/n/[A-Za-z0-9_-]{22}#[A-Za-z0-9_-]{43}$`));
   assert.equal(await s.evaluate(`document.getElementById("note").value`), "", "açık metin sayfada kalmamalı");
+  assert.match(
+    await s.evaluate(`document.getElementById("whatsapp").href`),
+    /^whatsapp:\/\/send\?text=/,
+    "anahtar bir web sunucusuna gitmemeli",
+  );
 
   await s.open(link);
   await waitFor(() => s.visible("confirm"), "onay ekranı");

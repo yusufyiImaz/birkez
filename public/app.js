@@ -41,7 +41,8 @@ $("create").addEventListener("submit", async (event) => {
     // Anahtar sadece # kısmında: tarayıcılar bu kısmı sunucuya göndermez
     const link = `${location.origin}/n/${data.id}#${key}`;
     $("link").value = link;
-    $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(`Sana bir gizli not gönderdim, bir kez okunabilir: ${link}`);
+    // wa.me yerine uygulamayı doğrudan aç: wa.me linkin tamamını (anahtar dahil) WhatsApp'ın web sunucusuna gönderir
+    $("whatsapp").href = "whatsapp://send?text=" + encodeURIComponent(`Sana bir gizli not gönderdim, bir kez okunabilir: ${link}`);
     $("expires").textContent = TTL_TEXT[ttl];
     $("password-tip").hidden = !password;
     $("note").value = ""; // açık metni ve parolayı sayfada tutma
